@@ -7,7 +7,7 @@ For simplicity's sake, `ff2mpv` does **not** support URL modification within the
 
 However, with a little bit of Ruby (or Python), you can accomplish the same thing within the native client: just test the `url` variable against whatever conditions you require. 
 
-For example, here's how you could add some sort of authentication to a URL whose host is `example.com`:
+For example, here's how you could add some sort of authentication to a URL whose host is `example.com` with the Ruby native client:
 
 ```ruby
 if URI(url).hostname == "example.com"
