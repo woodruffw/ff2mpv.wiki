@@ -1,17 +1,23 @@
-**IMPORTANT**: This addon has not been tested on Windows, and is not guaranteed to work. Issues requesting support for Windows will be closed, but PRs will be accepted.
+**IMPORTANT**: Issues requesting support for Windows will be closed, but PRs will be accepted.
 
-Some starting steps:
+## Prerequisites
 
-[Native manifest locations on Windows.](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Native_manifests#Manifest_location)
+You must have Python3, mpv, and git installed on your system. You can check by entering `python --version`, `mpv --version`, `git --version` into a Powershell / Command prompt window.
 
-A possible Windows native manifest:
+You can install Python from the [Microsoft store](https://www.microsoft.com/en-us/p/python-38/9mssztt1n39l), or through the [download page](https://www.python.org/downloads/). For mpv, you can install it from the [official releases](https://mpv.io/installation/), Chocolatey, or Scoop. For git, you can install [Git for Windows](https://git-scm.com/download/win). Your author uses Python 3.8 from the store, mpv from scoop and Git Bash for Windows.
 
-```json
-{
-    "name": "ff2mpv",
-    "description": "ff2mpv's external manifest",
-    "path": "C:\\python3.exe ff2mpv.py",
-    "type": "stdio",
-    "allowed_extensions": ["ff2mpv@yossarian.net"]
-}
-```
+After installing Python, install youtube-dl via Python's pip package manager: `python -m pip install youtube-dl`.
+
+## Installing this add-on
+
+1. First, install the add on from AMO (see README)
+1. Clone this repository via git: `git clone <repo_url>`. The folder I cloned it into is `C:\Users\thomastay\ff2mpv`
+1. Open the Registry Editor through the start menu. Go to `HKEY_CURRENT_USER\SOFTWARE\Mozilla\NativeMessagingHosts` and add a registry key for ff2mpv. The value should be the location of the ff2mpv-windows.json file, for me that is `C:\Users\thomastay\ff2mpv\ff2mpv-windows.json`
+1. Check that the registry key is properly installed by running `python check-config-win.py`.
+
+## How it works
+When the "Play in MPV" is clicked on the browser, Firefox looks in the registry to find the json file you linked. It then launches ff2mpv.bat, which is a shim file that runs `python ff2mpv.py`. 
+
+## Troubleshooting
+- The file launched by Firefox must be a batch file (.bat). A Powershell script (.ps1) will not work.
+- If any of the intermediate folders in the registry `HKEY_CURRENT_USER\SOFTWARE\Mozilla\NativeMessagingHosts` does not exist, just create a new registry key, that makes a folder.
