@@ -5,8 +5,20 @@ This page documents common problems when using ff2mpv and how to diagnose and co
 TODO: Document the following common problems:
 
 1. Failing to install the native client
-2. `PATH` problems
 3. `youtube-dl` not being installed at all
+
+### `PATH` problems
+
+On Linux and macOS, `mpv` needs to be on the `PATH` in order for ff2mpv to function correctly.
+
+To confirm that `mpv` is on the `PATH`, you can run:
+
+```bash
+$ which mpv
+/path/to/some/folder/mpv
+```
+
+If `which` doesn't print a path, then `mpv` is not on the `PATH`. You'll need to take steps specific to your OS, distribution, environment, and/or package manager to resolve it.
 
 ## "URLs from `$website` aren't working!"
 
