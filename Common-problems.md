@@ -8,7 +8,7 @@ TODO: Document the following common problems:
 2. `PATH` problems
 3. `youtube-dl` not being installed at all
 
-## "URLs from `$website` aren't working!
+## "URLs from `$website` aren't working!"
 
 *NOTE*: Do **not** open issues asking ff2mpv to support a particular website or URL. ff2mpv has no control over the URLs supported by your `mpv` and `youtube-dl` installations.
 
