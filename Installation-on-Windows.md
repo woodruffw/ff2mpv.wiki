@@ -1,4 +1,6 @@
-**IMPORTANT**: Issues requesting support for Windows will be closed, but PRs will be accepted.
+**IMPORTANT**: Windows support is **second-class**. Feel free to open issues, but be advised that they won't be worked on unless someone else on Windows decides to fix them.
+
+**IMPORTANT**: The Ruby native client does **not** work on Windows. You'll need to use the Python native client, which is included in the steps below and all helper scripts.
 
 ## Prerequisites
 
