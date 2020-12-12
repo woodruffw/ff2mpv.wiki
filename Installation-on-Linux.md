@@ -2,10 +2,10 @@ Welcome to the ff2mpv installation instructions for Linux distributions.
 
 This page assumes that you've already installed the addon from [AMO](https://addons.mozilla.org/en-US/firefox/addon/ff2mpv/). If you haven't yet, do it before continuing.
 
-**STOP**: Before following the steps below, consider using the `linux_install.sh` script provided in the repository. Installing with the script should be as simple as:
+**STOP**: Before following the steps below, consider using the `install.sh` script provided in the repository. Installing with the script should be as simple as:
 
 ```bash
-$ ./linux_install.sh
+$ ./install.sh
 ```
 
 Only follow the steps below if you have **not** used the install script.
