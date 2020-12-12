@@ -2,6 +2,14 @@ Welcome to the ff2mpv installation instructions for macOS.
 
 This page assumes that you've already installed the addon from [AMO](https://addons.mozilla.org/en-US/firefox/addon/ff2mpv/). If you haven't yet, do it before continuing.
 
+**STOP**: Before following the steps below, consider using the `install.sh` script provided in the repository. Installing with the script should be as simple as:
+
+```bash
+$ ./install.sh
+```
+
+Only follow the steps below if you have **not** used the install script.
+
 1. Save **either** `ff2mpv` (the Ruby script) **or** `ff2mpv.py` (the Python script) to somewhere on your machine, and **make sure that it has the executable bit set.** Both scripts work the same.
 
 2. Copy `ff2mpv.json` into `~/Library/Application Support/Mozilla/NativeMessagingHosts/`.
