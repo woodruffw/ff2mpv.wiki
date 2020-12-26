@@ -5,11 +5,21 @@ This page documents common problems when using ff2mpv and how to diagnose and co
 TODO: Document the following common problems:
 
 1. Failing to install the native client
-3. `youtube-dl` not being installed at all
+2. `youtube-dl` not being installed at all
+
+### Launcher problems
+
+Some Linux users have reported problems with ff2mpv's ability to spawn `mpv` and/or `youtube-dl` when Firefox is launched via a "desktop" launcher (e.g. an icon corresponding to a `.desktop` file). It's not clear what causes this, but it is **not** a bug in ff2mpv itself: it happens at the system level.
+
+To confirm that you're having this problem, try running Firefox from a terminal emulator (i.e., just run `firefox`). If ff2mpv functions correctly when Firefox is run like this, it's probably a launcher issue.
+
+The "fix" for most launcher issues appears to be opening Firefox's `.desktop` file and removing `%U` from the `Exec=` line. It's not clear why this fixes things.
+
+Alternatively, consider using a simplified launcher like `dmenu` or `rofi`. These don't appear to have problems.
 
 ### `PATH` problems
 
-On Linux and macOS, `mpv` needs to be on the `PATH` in order for ff2mpv to function correctly.
+On Linux and macOS, `mpv` and `youtube-dl` **need** to be on the `PATH` in order for ff2mpv to function correctly.
 
 To confirm that `mpv` is on the `PATH`, you can run:
 
