@@ -13,6 +13,10 @@ Some Linux users have reported problems with ff2mpv's ability to spawn `mpv` and
 
 To confirm that you're having this problem, try running Firefox from a terminal emulator (i.e., just run `firefox`). If ff2mpv functions correctly when Firefox is run like this, it's probably a launcher issue.
 
+### Installation on LibreWolf (hardened fork of FireFox)
+
+Follow the default installation guide then execute `cp -r .mozilla/native-messaging-hosts/ .librewolf/` in your terminal
+
 The "fix" for most launcher issues appears to be opening Firefox's `.desktop` file and removing `%U` from the `Exec=` line. It's not clear why this fixes things.
 
 Alternatively, consider using a simplified launcher like `dmenu` or `rofi`. These don't appear to have problems.
