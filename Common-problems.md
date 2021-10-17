@@ -19,7 +19,13 @@ Alternatively, consider using a simplified launcher like `dmenu` or `rofi`. Thes
 
 ### Installation on LibreWolf (hardened fork of FireFox)
 
-Follow the default installation guide then execute `cp -r .mozilla/native-messaging-hosts/ .librewolf/` in your terminal
+Follow the default installation guide.
+
+Then, execute:
+
+```bash
+cp -r .mozilla/native-messaging-hosts/ .librewolf/
+```
 
 ### `PATH` problems
 
