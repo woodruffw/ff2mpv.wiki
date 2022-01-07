@@ -6,9 +6,9 @@
 
 You must have Python3, mpv, and git installed on your system. You can check by entering `python --version`, `mpv --version`, `git --version` into a Powershell / Command prompt window.
 
-You can install Python from the [Microsoft store](https://www.microsoft.com/en-us/p/python-38/9mssztt1n39l), or through the [download page](https://www.python.org/downloads/). For mpv, you can install it from the [official releases](https://mpv.io/installation/), Chocolatey, or Scoop. For git, you can install [Git for Windows](https://git-scm.com/download/win). Your author uses Python 3.8 from the store, mpv from scoop and Git Bash for Windows.
+You can install Python from the [Microsoft store](https://www.microsoft.com/en-us/p/python-38/9mssztt1n39l), or through the [download page](https://www.python.org/downloads/). For mpv, you can install it from the [official releases](https://mpv.io/installation/), Chocolatey, or Scoop. For git, you can install [Git for Windows](https://git-scm.com/download/win). Your author uses Python 3.8 from the store, mpv from scoop and Git Bash for Windows. (Tested on Python 3.6 and 3.7, and it will raise unknown error on Windows, so minimum version SHOULD BE Python 3.8)
 
-After installing Python, install youtube-dl via Python's pip package manager: `python -m pip install youtube-dl`.
+After installing Python, install youtube-dl via Python's pip package manager: `python -m pip install youtube-dl` or you can use [yt-dlp](https://github.com/yt-dlp/yt-dlp), and put it in same folder where mpv.exe reside. It will also work.  
 
 ## Installing this add-on
 
