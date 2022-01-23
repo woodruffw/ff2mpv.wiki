@@ -2,6 +2,8 @@
 
 **IMPORTANT**: The Ruby native client does **not** work on Windows. You'll need to use the Python native client, which is included in the steps below and all helper scripts.
 
+**IMPORTANT**: Installation on Chrome is not currently documented. Please contribute documentation if you've done it!
+
 ## Prerequisites
 
 You must have Python3, mpv, and git installed on your system. You can check by entering `python --version`, `mpv --version`, `git --version` into a Powershell / Command prompt window.
