@@ -1,5 +1,7 @@
 Welcome to the ff2mpv installation instructions for macOS.
 
+## Firefox
+
 This page assumes that you've already installed the addon from [AMO](https://addons.mozilla.org/en-US/firefox/addon/ff2mpv/). If you haven't yet, do it before continuing.
 
 **STOP**: Before following the steps below, consider using the `install.sh` script provided in the repository. Installing with the script should be as simple as:
@@ -45,3 +47,9 @@ args = ['/Applications/mpv.app/Contents/MacOS/mpv', '--no-terminal', '--', url]
 ```
 
 Adjust as appropriate if you've used a different `Applications` folder.
+
+## Chrome
+
+This isn't documented yet. Please contribute documentation!
+
+In the mean time, the [Installation on Linux](https://github.com/woodruffw/ff2mpv/wiki/Installation-on-Linux) steps might be of some help, as might be [Google's Native Messaging documentation](https://developer.chrome.com/docs/apps/nativeMessaging/#native-messaging-host-location).
