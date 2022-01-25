@@ -9,7 +9,15 @@ You must have Python3, mpv, and git installed on your system. You can check by e
 
 You can install Python from the [Microsoft store](https://www.microsoft.com/en-us/p/python-38/9mssztt1n39l), or through the [download page](https://www.python.org/downloads/). For mpv, you can install it from the [official releases](https://mpv.io/installation/), Chocolatey, or Scoop. For git, you can install [Git for Windows](https://git-scm.com/download/win). Your author uses Python 3.8 from the store, mpv from scoop and Git Bash for Windows. (Tested on Python 3.6 and 3.7, and it will raise unknown error on Windows, so minimum version SHOULD BE Python 3.8)
 
-After installing Python, install youtube-dl via Python's pip package manager: `python -m pip install youtube-dl` or you can use [yt-dlp](https://github.com/yt-dlp/yt-dlp), and put it in same folder where mpv.exe reside. It will also work.  
+Update: Python 3.7.2 from Python's official site works. However you need to verify the way your system calls python. In my case it is not called through `python` command but `py`. If you are unsure, just verify the version as showed above `python --version` or `py --version`. In the case that your command is not `python`, you will need to update the ff2mpv.bat file accordingly. You can also use the full path for the python.exe
+
+After installing Python, install youtube-dl via Python's pip package manager: `python -m pip install youtube-dl` or you can use [yt-dlp](https://github.com/yt-dlp/yt-dlp), and put it in same folder where mpv.exe reside. It will also work.
+
+After installing Python, install youtube-dl via Python's pip package manager: `python -m pip install youtube-dl`. However it is strongly recommended to install [yt-dlp](https://github.com/yt-dlp/yt-dlp) instead: `python -m pip install yt-dlp`.
+If you've chosen `youtube-dl`, you won't need to do anything else as mpv will find it by default. If you've chosen `yt-dlp` (recommended), you need to tell mpv where to find it.
+
+* Option1: Put it in same folder where mpv.exe reside.
+* Option2: Create a mpv.conf file. Go to appdata folder (win + r and type %appdata%, then enter). Create a folder called mpv if none exists. There create a new file called `mpv.conf` and add this line `script-opts=ytdl_hook-ytdl_path=yt-dlp` and save.
 
 ## Installing this add-on
 
