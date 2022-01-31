@@ -70,7 +70,7 @@ $ ./install-chromium.sh chrome
 1. Call the script and pass `custom` as the first argument and the path for the `NativeMessagingHosts` as a second argument
 
 ```bash
-$ ./install-chromium.sh custom $HOME/Library/Application Support/Google/Chrome
+$ ./install-chromium.sh custom "$HOME/Library/Application Support/Google/Chrome"
 ```
 
 ### Install manually
