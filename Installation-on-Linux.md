@@ -22,12 +22,26 @@ Only follow the steps below if you have **not** used the install script.
 
 ## Chrome
 
-We don't currently provide a (semi) automatic installation process for Chrome and Chrome-based browsers. Please contribute one!
+### Install using script (recommended)
 
-In the mean time, the steps are nearly identical to the Firefox steps above:
+1. Clone the repository to any place in your system using git or download as zip and extract the files.
+1. Make sure that the `install-chromium.sh` is executable by using the command `chmod +x install-chromium.sh`
+1. From your terminal call the `install-chromium.sh` script and provide the name of your browser as first argument. Valid browsers:
+    - chromium
+    - chrome
+    - brave
+    - edge
+
+### Install for other chromium based browsers
+
+1. Follow the first two steps above
+1. Call the script and pass `custom` as the first argument and the path for the `NativeMessagingHosts` as a second argument
+    - E.g. `$ ./install-chromium.sh custom $HOME/.config/chromium`
+
+### Install manually
 
 1. Save **either** `ff2mpv` (the Ruby script) **or** `ff2mpv.py` (the Python script) to somewhere on your machine, and **make sure that it's executable.** Both scripts work the same.
 
-2. Copy `ff2mpv.json` into your native messaging hosts directory. The location of this directory varies by installation and Chrome variant; see [Google's documentation](https://developer.chrome.com/docs/apps/nativeMessaging/#native-messaging-host-location).
+2. Copy `ff2mpv-chromium.json` into your native messaging hosts directory and rename it to `ff2mpv.json`. The location of this directory varies by installation and Chrome variant; see [Google's documentation](https://developer.chrome.com/docs/apps/nativeMessaging/#native-messaging-host-location) or your specific browser's documentation for more information for the location of the `NativeMessagingHosts` directory.
 
-3. Open the copied version of `ff2mpv` from the last step in your preferred editor, and change the `path` field to the path where you saved **either** `ff2mpv` **or** `ff2mpv.py`.
+3. Open the copied version of `ff2mpv-chromium.json` from the last step in your preferred editor, and change the `path` field to the path where you saved **either** `ff2mpv` **or** `ff2mpv.py`.
