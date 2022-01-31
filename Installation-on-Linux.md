@@ -32,11 +32,18 @@ Only follow the steps below if you have **not** used the install script.
     - brave
     - edge
 
+```bash
+$ ./install-chromium.sh chrome
+```
+
 ### Install for other chromium based browsers
 
 1. Follow the first two steps above
 1. Call the script and pass `custom` as the first argument and the path for the `NativeMessagingHosts` as a second argument
-    - E.g. `$ ./install-chromium.sh custom $HOME/.config/chromium`
+
+```bash
+$ ./install-chromium.sh custom $HOME/.config/chromium
+```
 
 ### Install manually
 
