@@ -60,6 +60,7 @@ Adjust as appropriate if you've used a different `Applications` folder.
     - brave
     - edge
 
+Example of use:
 ```bash
 $ ./install-chromium.sh chrome
 ```
@@ -69,6 +70,7 @@ $ ./install-chromium.sh chrome
 1. Follow the first two steps above
 1. Call the script and pass `custom` as the first argument and the path for the `NativeMessagingHosts` as a second argument
 
+Example of use:
 ```bash
 $ ./install-chromium.sh custom "$HOME/Library/Application Support/Google/Chrome"
 ```
