@@ -32,6 +32,7 @@ Only follow the steps below if you have **not** used the install script.
     - brave
     - edge
 
+Example of use:
 ```bash
 $ ./install-chromium.sh chrome
 ```
@@ -39,8 +40,9 @@ $ ./install-chromium.sh chrome
 ### Install for other chromium based browsers
 
 1. Follow the first two steps above
-1. Call the script and pass `custom` as the first argument and the path for the `NativeMessagingHosts` as a second argument
+1. Call the script and pass `custom` as the first argument and the path for the `NativeMessagingHosts` directory as a second argument
 
+Example of use:
 ```bash
 $ ./install-chromium.sh custom $HOME/.config/chromium
 ```
