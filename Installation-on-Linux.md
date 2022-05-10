@@ -1,8 +1,42 @@
 Welcome to the ff2mpv installation instructions for Linux distributions.
 
-## Firefox
+This page assumes that you've already installed the addon from [AMO](https://addons.mozilla.org/en-US/firefox/addon/ff2mpv/) or [chrome store](https://chrome.google.com/webstore/detail/ff2mpv/ephjcajbkgplkjmelpglennepbpmdpjg). If you haven't yet, do it before continuing.
 
-This page assumes that you've already installed the addon from [AMO](https://addons.mozilla.org/en-US/firefox/addon/ff2mpv/). If you haven't yet, do it before continuing.
+## Chromium browsers and Firefox
+
+### Install using script (recommended)
+
+1. Clone the repository to any place in your system using git or download as zip and extract the files.
+1. Make sure that the `install.sh` is executable by using the command `chmod +x install.sh`
+1. From your terminal call the `install.sh` script and provide the name of your browser as first argument. Valid browsers:
+    - chromium
+    - chrome
+    - brave
+    - edge
+    - firefox
+
+Example of use:
+```bash
+$ ./install.sh chrome
+```
+
+### Install custom browsers
+
+1. Follow the first two steps above
+1. Call the script and use `custom-chromium` (if based on chromium) or `custom-firefox` (if based on firefox) as the first argument and the path for the `NativeMessagingHosts` directory as a second argument
+
+Chromium example:
+```bash
+$ ./install.sh custom-chromium $HOME/.config/chromium
+```
+Firefox example:
+```bash
+$ ./install.sh custom-firefox $HOME/.mozilla
+```
+
+## Install manually
+
+### Firefox
 
 **STOP**: Before following the steps below, consider using the `install.sh` script provided in the repository. Installing with the script should be as simple as:
 
@@ -20,34 +54,7 @@ Only follow the steps below if you have **not** used the install script.
 
 4. After that, everything should work.
 
-## Chrome
-
-### Install using script (recommended)
-
-1. Clone the repository to any place in your system using git or download as zip and extract the files.
-1. Make sure that the `install-chromium.sh` is executable by using the command `chmod +x install-chromium.sh`
-1. From your terminal call the `install-chromium.sh` script and provide the name of your browser as first argument. Valid browsers:
-    - chromium
-    - chrome
-    - brave
-    - edge
-
-Example of use:
-```bash
-$ ./install-chromium.sh chrome
-```
-
-### Install for other chromium based browsers
-
-1. Follow the first two steps above
-1. Call the script and pass `custom` as the first argument and the path for the `NativeMessagingHosts` directory as a second argument
-
-Example of use:
-```bash
-$ ./install-chromium.sh custom $HOME/.config/chromium
-```
-
-### Install manually
+### Chromium
 
 1. Save **either** `ff2mpv` (the Ruby script) **or** `ff2mpv.py` (the Python script) to somewhere on your machine, and **make sure that it's executable.** Both scripts work the same.
 
