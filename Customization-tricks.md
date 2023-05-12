@@ -1,12 +1,14 @@
 # How to just play audio in mpv with GUI
 
-Some times you just want to listen to the audio of a video and conveniently there `--no-video` flag on your ff2mpv.py saving some bandwidth and other resources. But  (if using the addon function) there is no way to control the volume and other properties of the video, this can be solved with **`--force-windows=yes` flag** to display the mpv client. In your **ff2mpv.py**:
-```
+Some times you just want to listen to the audio of a video and conveniently there `--no-video` flag on your ff2mpv.py saving some bandwidth and other resources. But (if using the addon function) there is no way to control the volume and other properties of the video, this can be solved with `--force-windows=yes` flag to display the mpv client. In your `ff2mpv.py` or `ff2mpv`:
+
+```python
 args = ["mpv", "--force-windows=yes", "--no-video", url]
 ```
+
 ## The `--profile` argument
 
-These flags can be put in a profile too in your **mpv.conf** (as all your flags can). The appended lines would look like this:
+These flags can be put in a profile too in your `mpv.conf` (as all your flags can). The appended lines would look like this:
 
 ```ini
 [music]
@@ -14,11 +16,29 @@ no-video
 force-windows=yes
 ```
 
-> The name "music" can be "potato" if you want, this is just a variable.
+The name "music" can be "potato" if you want, this is just a variable.
 
-Then in your **ffmpv.py**:
-```
+Then in your native client:
+
+```python
 args = ["mpv", "--profile=music", url]
+```
+
+# Adding subtitles to videos
+
+Similar to the above, you can add subtitles with a custom profile:
+
+```ini
+[subs]
+slang=en,eng,english
+sub-auto=fuzzy
+ytdl-raw-options=ignore-config=,sub-lang="en.*",write-sub=,write-auto-sub=
+```
+
+...in this case, you'd patch your native client like so:
+
+```python
+args = ["mpv", "--profile=subs", url]
 ```
 
 # Custom URL behavior
