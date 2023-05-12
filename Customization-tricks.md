@@ -4,13 +4,16 @@ Some times you just want to listen to the audio of a video and conveniently ther
 ```
 args = ["mpv", "--force-windows=yes", "--no-video", url]
 ```
-## The `--profile`
+## The `--profile` argument
+
 These flags can be put in a profile too in your **mpv.conf** (as all your flags can). The appended lines would look like this:
-```
+
+```ini
 [music]
 no-video
 force-windows=yes
 ```
+
 > The name "music" can be "potato" if you want, this is just a variable.
 
 Then in your **ffmpv.py**:
