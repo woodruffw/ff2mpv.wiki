@@ -4,7 +4,7 @@ Some times you just want to listen to the audio of a video and conveniently ther
 ```
 args = ["mpv", "--force-windows=yes", "--no-video", url]
 ```
-## The mpv's Argument --profile
+## The `--profile`
 These flags can be put in a profile too in your **mpv.conf** (as all your flags can). The appended lines would look like this:
 ```
 [music]
