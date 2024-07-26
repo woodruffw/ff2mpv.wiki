@@ -49,3 +49,63 @@ ff2mpv sends URLs to `mpv`, which in turn sends them to `youtube-dl` for extract
 If a website ceases to work with ff2mpv, there's a good chance that your version of `youtube-dl` no longer works with the current version of the site. `youtube-dl` is frequently updated; you can find directions for updating your installed copy [here](https://github.com/ytdl-org/youtube-dl/blob/master/README.md#how-do-i-update-youtube-dl).
 
 If updating `youtube-dl` doesn't work, the problem *might* be `mpv` itself. You should use your package manager to update it.
+
+## Brave or other chromium based browsers doesn't work!
+
+It's been observed that Brave in windows and macos do not use its corresponding entry for the native messaging host entry but rather it reads Google Chrome's entry. Brave and other chromium based browsers may do this to keep compatibility with extensions from the Chrome's extension store.
+
+The workaround is to use Chrome's entry when installing the [json manifest](https://developer.chrome.com/docs/apps/nativeMessaging/#native-messaging-host). If you use the install script this means to simply use `chrome` as the argument e.g. `./install.sh chrome`.
+
+## ff2mpv doesn't work in "browser" installed with `nix` package manager! (non-nixos)
+
+This happens because the child process that calls the native messaging hosts is inheriting environment variables from the browser. The way nix handle dependencies to isolate programs often involves setting [`LD_LIBRARY_PATH`](https://stackoverflow.com/questions/7148036/what-is-ld-library-path-and-how-to-use-it) and [`LD_PRELOAD`](https://stackoverflow.com/questions/426230/what-is-the-ld-preload-trick).
+
+The issue happens when those variables propagate to other programs at the moment they are being executed as those libraries are not the versions that the called program expects. This results in weird and unhelpful logs most commonly [`segfaults`](https://en.wikipedia.org/wiki/Segmentation_fault).
+
+### Workaround
+
+The first and obvious workaround is to use a browser packaged for your distribution using `apt`, `pacman`, `dnf`, etc. rather than `nix`.
+
+Or maybe in the future native messaging hosts may work with `flatpak` when the [PR](https://github.com/flatpak/xdg-desktop-portal/pull/705) gets merged.
+
+**But this "browser" is not available for my distribution!**
+
+There is a workaround by unsetting the problematic variables, then continue with the flow of the native messaging host. For that you will need to modify the json manifest to point to a script instead of your backend of choice (python, ruby, go, rust). Locate the directory `native-messaging-hosts` (firefox and derivatives) or `NativeMessagingHosts` (chrome and derivatives) there you'll find the json manifest **ff2mpv.json**. Change the value of the key `path` from the backend to a script. For the sake of simplicity we will call the script `ff2mpv.sh`.
+
+An unmodified manifest will look like this (firefox like manifest)
+```jsonc
+{
+    "name": "ff2mpv",
+    "description": "ff2mpv's external manifest",
+    "path": "/path/to/backend/ff2mpv", // Modify this value
+    "type": "stdio",
+    "allowed_extensions": ["ff2mpv@yossarian.net"] // chromium manifest will have "allowed_origins" instead
+}
+```
+
+Take note of the path to the backend and change the name of the file to `ff2mpv.sh`.
+
+Navigate to that path (it is usually the location where you download ff2mpv repo). Create a file called `ff2mpv.sh` and open it with your text editor of choice.
+
+Add the following content.
+
+```bash
+#!/usr/bin/env sh
+
+# These are the problematic variables that you may want to unset.
+# You may need only one, both, or maybe more depending on how nix is handle things.
+# Here I unset both.
+unset LD_PRELOAD
+unset LD_LIBRARY_PATH
+
+# If you installed something else with nix e.g. python3, mpv, yt-dlp, etc.
+# You need to add the `bin` directory of nix to your path. You can locate it with `which <PROGRAM NAME>`.
+# A common place is `~/.nix-profile/bin`. This checks if the directory exists and adds it to the path.
+# [ -d "$HOME/.nix-profile/bin" ] && export PATH="$PATH:$HOME/.nix-profile/bin"
+
+# Call the backend using exec.
+# This is an example using the python backend
+exec python3 ff2mpv.py
+```
+
+
