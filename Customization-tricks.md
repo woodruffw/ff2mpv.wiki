@@ -62,3 +62,38 @@ end
 
 Note, however, that `url` is **not** guaranteed to be a well-formatted URI -- it can be *anything* selected by the user in the browser. 
 
+# Setting `profiles` (context menu entries)
+
+You can add additional context menu entries that can send custom flags to the client by adding a profile. A profile consists on a name that will be displayed in the context menu entry and text that will be passed as arguments to mpv.
+
+> [!WARNING]  
+> Only the python and ruby clients have support for profiles by reading the `options` array. If you are using a compiled client, you'll need to read the options as well.
+>
+> See [python implementation](https://github.com/woodruffw/ff2mpv/blob/f57d39bba6b826d5ebc4b452067e7e803bad1118/ff2mpv.py#L16) as an example.
+
+### Adding a profile
+
+> [!WARNING]
+> Only add profiles that you trust! Arbitrary MPV flags should be considered arbitrary code, and should be reviewed carefully.
+>
+> [See mpv manual](https://mpv.io/manual)
+
+1. In your browser go to manage extensions.
+1. Locate `ff2mpv` and click it to go to its details.
+1. Locate extension options and click on it.
+1. Click on the **Add** button.
+1. Add a name to the profile. As an example, lets add a `Youtube 720p` profile name.
+1. Add the arguments that will be send to mpv. Set 1 argument per line. You may need to quote/escape the argument. ff2mpv will send the arguments as you type them. For our example let's add `--ytdl-format=bestvideo[height<=720][vcodec!=vp9]+bestaudio/best`.
+1. When you are done click on the `save` button in the profile.
+
+The profile should look like this.
+
+![image](https://github.com/user-attachments/assets/89b93fab-7d50-403b-9b85-73abdd043152)
+
+You can remove the profile by clicking on the `delete` button.
+
+> [!IMPORTANT]  
+> If you add a profile, the context menu in ff2mpv will change. Instead of being a single button, you will have a sub menu with the default `Play in MPV` option and one option per each profile that you add.
+
+> [!WARNING]  
+> Sending invalid flags/options or wrongly formatted strings will cause mpv to not start. Please do not report bugs if a profile you added is not working. You will need to debug the issue yourself.
