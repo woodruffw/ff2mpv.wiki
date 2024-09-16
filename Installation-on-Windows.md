@@ -138,6 +138,7 @@ When the "Play in MPV" is clicked on the browser, this looks in the registry to 
 - Make sure that ff2mpv.bat is calling python correctly. Depending of how you installed it, the python command could be `python` or `python3` and optionally `py` if you installed the python launcher. Also verify this is accessible in your path as stated in the **Prerequisites**
 - If you are modifying your path but you don't see changes (e.g. `echo $env:path`). Try closing your current powershell instance. Some terminals like **Windows Terminal** will prevent the path to be updated until the terminal is restarted.
 - Make sure you can run the install.ps1 script in powershell by setting the right Execution Policy permissions. See the section **Execution Policy Errors**
+- There may be some Windows configurations in which path lookups don't work. See [#128](https://github.com/woodruffw/ff2mpv/issues/128).
 
 ## Uninstalling the add-on
 ### Using the script
