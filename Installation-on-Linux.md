@@ -20,6 +20,8 @@ Example of use:
 $ ./install.sh chrome
 ```
 
+Note: Opera uses same path to NativeMessagingHosts as Chrome, so you can use `chrome` switch for Opera browser
+
 ### Install custom browsers
 
 1. Follow the first two steps above
