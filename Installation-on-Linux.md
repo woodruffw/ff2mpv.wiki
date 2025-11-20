@@ -2,6 +2,16 @@ Welcome to the ff2mpv installation instructions for Linux distributions.
 
 This page assumes that you've already installed the addon from [AMO](https://addons.mozilla.org/en-US/firefox/addon/ff2mpv/) or [chrome store](https://chrome.google.com/webstore/detail/ff2mpv/ephjcajbkgplkjmelpglennepbpmdpjg). If you haven't yet, do it before continuing.
 
+## Dependencies
+
+- [mpv](https://mpv.io/)
+- [python3](https://www.python.org/) / [ruby](https://www.ruby-lang.org/en/)
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Javascript runtime required for youtube support)
+- [git](https://git-scm.com/)
+
+> [!WARNING]
+> `yt-dlp` requires a JS runtime for full youtube support. Instructions to setup the EJS is documented here: https://github.com/yt-dlp/yt-dlp/wiki/EJS.
+
 ## Chromium browsers and Firefox
 
 ### Install using script (recommended)
