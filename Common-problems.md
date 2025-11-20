@@ -10,7 +10,7 @@ TODO: Document the following common problems:
 
 ### Launcher problems
 
-Some Linux users have reported problems with ff2mpv's ability to spawn `mpv` and/or `youtube-dl` when Firefox is launched via a "desktop" launcher (e.g. an icon corresponding to a `.desktop` file). It's not clear what causes this, but it is **not** a bug in ff2mpv itself: it happens at the system level.
+Some Linux users have reported problems with ff2mpv's ability to spawn `mpv` and/or `yt-dlp` when Firefox is launched via a "desktop" launcher (e.g. an icon corresponding to a `.desktop` file). It's not clear what causes this, but it is **not** a bug in ff2mpv itself: it happens at the system level.
 
 To confirm that you're having this problem, try running Firefox from a terminal emulator (i.e., just run `firefox`). If ff2mpv functions correctly when Firefox is run like this, it's probably a launcher issue.
 
@@ -30,7 +30,7 @@ cp -r .mozilla/native-messaging-hosts/ .librewolf/
 
 ### `PATH` problems
 
-On Linux and macOS, `mpv` and `youtube-dl` **need** to be on the `PATH` in order for ff2mpv to function correctly.
+On Linux and macOS, `mpv` and `yt-dlp` **need** to be on the `PATH` in order for ff2mpv to function correctly.
 
 To confirm that `mpv` is on the `PATH`, you can run:
 
@@ -43,13 +43,13 @@ If `which` doesn't print a path, then `mpv` is not on the `PATH`. You'll need to
 
 ## "URLs from `$website` aren't working!"
 
-*NOTE*: Do **not** open issues asking ff2mpv to support a particular website or URL. ff2mpv has no control over the URLs supported by your `mpv` and `youtube-dl` installations.
+*NOTE*: Do **not** open issues asking ff2mpv to support a particular website or URL. ff2mpv has no control over the URLs supported by your `mpv` and `yt-dlp` installations.
 
-ff2mpv sends URLs to `mpv`, which in turn sends them to `youtube-dl` for extraction. That means that either `mpv` **or** `youtube-dl` can fail for a particular website, causing ff2mpv to not work.
+ff2mpv sends URLs to `mpv`, which in turn sends them to `yt-dlp` for extraction. That means that either `mpv` **or** `yt-dlp` can fail for a particular website, causing ff2mpv to not work.
 
-If a website ceases to work with ff2mpv, there's a good chance that your version of `youtube-dl` no longer works with the current version of the site. `youtube-dl` is frequently updated; you can find directions for updating your installed copy [here](https://github.com/ytdl-org/youtube-dl/blob/master/README.md#how-do-i-update-youtube-dl).
+If a website ceases to work with ff2mpv, there's a good chance that your version of `yt-dlp` no longer works with the current version of the site. `yt-dlp` is frequently updated; you can update with your package manager or read `yt-dlp`'s [readme](https://github.com/yt-dlp/yt-dlp) for instructions.
 
-If updating `youtube-dl` doesn't work, the problem *might* be `mpv` itself. You should use your package manager to update it.
+If updating `yt-dlp` doesn't work, the problem *might* be `mpv` itself. You should use your package manager to update it.
 
 ## Brave or other chromium based browsers doesn't work!
 
