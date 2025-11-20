@@ -5,7 +5,8 @@ This page documents common problems when using ff2mpv and how to diagnose and co
 TODO: Document the following common problems:
 
 1. Failing to install the native client
-2. `youtube-dl` not being installed at all
+2. `yt-dlp` not being installed at all
+3. `yt-dlp` requires a JS runtime for full youtube support. Instructions to setup the EJS is documented here: https://github.com/yt-dlp/yt-dlp/wiki/EJS.
 
 ### Launcher problems
 
