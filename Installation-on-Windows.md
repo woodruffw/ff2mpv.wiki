@@ -4,15 +4,21 @@
 
 
 ## Prerequisites
-### Dependencies
-* python3 (3.8 or above)
-* mpv
-* git
-* youtube-dl / yt-dlp
+
+## Dependencies
+
+- [mpv](https://mpv.io/)
+- [python3](https://www.python.org/) / [ruby](https://www.ruby-lang.org/en/)
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Javascript runtime required for youtube support)
+- [git](https://git-scm.com/)
+
+> [!WARNING]
+> `yt-dlp` requires a JS runtime for full youtube support. Instructions to setup the EJS is documented here: https://github.com/yt-dlp/yt-dlp/wiki/EJS.
 
 You must have the listed dependencies above on your system. You can verify them by entering `python --version`, `mpv --version`, `git --version`, `yt-dlp --version`, `youtube-dl --version` into a Powershell / Command prompt window.
 
 ### How to get missing dependencies
+
 You can install `python` from the [Microsoft store](https://www.microsoft.com/en-us/p/python-38/9mssztt1n39l), or through the [download page](https://www.python.org/downloads/). Notice that on Windows 10/11 systems the command `python` and `python3` are available as a shortcut to the Microsoft Store and this will cause a false positive in the install script.
 
 **WARNING**: If you install python from the Microsoft Store and want to access the location of the python executable or any of its subdirectories, make sure to **NEVER** change the permissions of the `WindowsApps` directory (C:\Program Files\WindowsApps) or all the apps from the store may stop working (including the store itself). In the case you need access to those files it is recommended to install from Python's website and follow the wizard.
