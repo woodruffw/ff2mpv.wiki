@@ -41,6 +41,17 @@ ytdl-raw-options=ignore-config=,sub-lang="en.*",write-sub=,write-auto-sub=
 args = ["mpv", "--profile=subs", url]
 ```
 
+# Show mpv before window loads
+
+mpv can take several seconds to start because it waits until the video is ready. If you want some visual feedback that mpv is running (so you don't click the extension multiple times and spawn multiple mpv instances), you can edit `ff2mpv.py` to use the [`--force-window=immediate`](https://mpv.io/manual/stable/#options-force-window) option:
+
+```python
+args = ["mpv", "--force-window=immediate", "--no-terminal", *options, "--", url]
+```
+
+> [!WARNING]  
+> The [documentation](https://mpv.io/manual/stable/#options-force-window) warns that this option can cause issues if initialization does not work perfectly.
+
 # Custom URL behavior
 
 Depending on how you use `ff2mpv` and `mpv`, you may find that you need to add custom behavior for certain domains and URL patterns. For example, you might want to:
